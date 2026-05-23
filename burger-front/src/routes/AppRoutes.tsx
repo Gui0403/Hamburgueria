@@ -1,29 +1,38 @@
+import MainLayout from "@/layouts/MainLayout";
+import About from "@/pages/About";
+import Contact from "@/pages/Contact";
+import Home from "@/pages/Home";
+import Menu from "@/pages/Menu";
 import {
-    BrowserRouter,
-    Routes,
-    Route,
+    createBrowserRouter,
+    type RouteObject,
 } from "react-router-dom";
 
-import Home from "../pages/Home";
-import Menu from "../pages/Menu";
 
-import Login from "../pages/login";
-import MainLayout from "../layouts/MainLayout";
-import Cart from "../pages/Cart";
-import NotFound from "../pages/NotFound";
 
-export default function AppRoutes() {
-    return (
-        <BrowserRouter>
-            <Routes>
-                <Route element={<MainLayout />}>
-                    <Route path="/" element={<Home />} />
-                    <Route path="/menu" element={<Menu />} />
-                    <Route path="/login" element={<Login />} />
-                    <Route path="/cart" element={<Cart />} />
-                </Route>
-                <Route path="*" element={<NotFound />} />
-            </Routes>
-        </BrowserRouter>
-    );
-}
+const routes: RouteObject[] = [
+    {
+        path: "/",
+        element: <MainLayout />,
+        children: [
+            {
+                index: true,
+                element: <Home />,
+            },
+            {
+                path: "/Menu",
+                element: <Menu />,
+            },
+            {
+                path: "/about",
+                element: <About />,
+            },
+            {
+                path: "/contact",
+                element: <Contact />,
+            },
+        ],
+    },
+];
+
+export const router = createBrowserRouter(routes);

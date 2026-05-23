@@ -1,61 +1,66 @@
-import {
-    Link,
-} from "react-router-dom";
-
-import { FaShoppingCart } from "react-icons/fa";
-
-import { useCartStore } from "../../store/cartStore";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 
 export default function Navbar() {
-    const items = useCartStore(
-        (state) => state.items
-    );
+    const [scrolled, setScrolled] = useState(false);
 
-    const totalItems =
-        items.reduce(
-            (total, item) =>
-                total + item.quantity,
-            0
-        );
+    useEffect(() => {
+        const handleScroll = () => {
+            setScrolled(window.scrollY > 50);
+        };
+
+        window.addEventListener("scroll", handleScroll);
+
+        return () => {
+            window.removeEventListener(
+                "scroll",
+                handleScroll
+            );
+        };
+    }, []);
 
     return (
-        <header className="sticky top-0 z-50 border-b border-zinc-800 bg-black/70 backdrop-blur-md">
-            <div className="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
-                <Link
-                    to="/"
-                    className="text-3xl font-black tracking-tight"
-                >
-                    BURGER.
-                </Link>
+        <header
+            className={`
+                fixed
+                top-0
+                left-0
+                w-full
+                z-50
+                transition-all
+                duration-300
+                ${scrolled
+                    ? "bg-black/70 backdrop-blur-xl border-b border-zinc-900"
+                    : "bg-transparent"
+                }
+            `}
+        >
+            <div className="max-w-7xl mx-auto px-6 h-24 flex items-center justify-between">
+                <h1 className="text-2xl font-black text-yellow-500">
+                    IRON BURGER
+                </h1>
 
-                <nav className="flex items-center gap-8">
-                    <Link
-                        to="/"
-                        className="hover:text-yellow-400 transition"
-                    >
-                        Home
-                    </Link>
-
-                    <Link
-                        to="/menu"
-                        className="hover:text-yellow-400 transition"
-                    >
-                        Cardápio
-                    </Link>
-
-                    <Link
-                        to="/cart"
-                        className="relative"
-                    >
-                        <FaShoppingCart size={24} />
-
-                        {totalItems > 0 && (
-                            <span className="absolute -top-2 -right-2 bg-yellow-500 text-black text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">
-                                {totalItems}
-                            </span>
-                        )}
-                    </Link>
+                <nav className="hidden md:flex gap-10 text-sm uppercase tracking-wider">
+                    <Link to="/">Home</Link>
+                    <Link to="/Menu">Cardápio</Link>
+                    <Link to="/about">Sobre</Link>
+                    <Link to="/contact">Contato</Link>
                 </nav>
+
+                <button
+                    className="
+                        border
+                        border-yellow-500
+                        px-6
+                        py-3
+                        rounded-xl
+                        hover:bg-yellow-500
+                        hover:text-black
+                        transition
+                    "
+                >
+                    Peça Agora
+                </button>
             </div>
         </header>
     );

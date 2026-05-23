@@ -1,9 +1,10 @@
-import toast from "react-hot-toast";
+import { motion } from "framer-motion";
 
+import BurgerImage from "./BurgerImage";
+import BurgerPrice from "./BurgerPrice";
+import BurgerBadge from "./BurgerBadge";
 
-import { useCartStore } from "../../store/cartStore";
 import type { Burger } from "../../types/Burger";
-import { getImageUrl } from "../../utils/image";
 
 interface Props {
     burger: Burger;
@@ -12,53 +13,76 @@ interface Props {
 export default function BurgerCard({
     burger,
 }: Props) {
-    const addToCart = useCartStore(
-        (state) => state.addToCart
-    );
-
-    function handleAdd() {
-        addToCart(burger);
-
-        toast.success("Adicionado ao carrinho");
-    }
-
     return (
-        <div className="bg-zinc-900 rounded-3xl overflow-hidden border border-zinc-800 hover:border-yellow-500 transition">
-            <img
-                src={getImageUrl(burger.image)}
-                alt={burger.name}
-                className="
-                w-full
-                h-[250px]
-                object-cover
-                hover:scale-105
-                transition
-                duration-500
+        <motion.article
+            initial={{
+                opacity: 0,
+                y: 40,
+            }}
+            whileInView={{
+                opacity: 1,
+                y: 0,
+            }}
+            viewport={{ once: true }}
+            whileHover={{
+                y: -10,
+            }}
+            transition={{
+                duration: 0.5,
+            }}
+            className="
+                group
+                bg-zinc-950
+                rounded-[32px]
+                overflow-hidden
+                border
+                border-zinc-900
+                relative
             "
+        >
+            <BurgerBadge />
+
+            <BurgerImage
+                image={burger.image}
+                alt={burger.name}
             />
 
-            <div className="p-6">
-                <h2 className="text-2xl font-black">
+            <div className="p-8">
+                <h2 className="
+                    text-3xl
+                    font-black
+                ">
                     {burger.name}
                 </h2>
 
-                <p className="text-zinc-400 mt-3">
+                <p className="
+                    text-zinc-400
+                    mt-4
+                    leading-relaxed
+                ">
                     {burger.description}
                 </p>
 
-                <div className="flex justify-between items-center mt-6">
-                    <strong className="text-2xl text-yellow-400">
-                        R$ {burger.price}
-                    </strong>
+                <BurgerPrice
+                    price={burger.price}
+                />
 
-                    <button
-                        onClick={handleAdd}
-                        className="bg-yellow-500 text-black px-5 py-3 rounded-xl font-bold hover:scale-105 transition"
-                    >
-                        Adicionar
-                    </button>
-                </div>
+                <button
+                    className="
+                        w-full
+                        mt-8
+                        bg-yellow-500
+                        text-black
+                        py-4
+                        rounded-2xl
+                        font-black
+                        hover:scale-[1.02]
+                        transition
+                    "
+                >
+                    Pedir Agora
+                </button>
             </div>
-        </div>
+        </motion.article>
     );
 }
