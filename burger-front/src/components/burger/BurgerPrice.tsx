@@ -1,5 +1,5 @@
 interface Props {
-    price: string;
+    price: number;
 }
 
 export default function BurgerPrice({
@@ -12,7 +12,7 @@ export default function BurgerPrice({
                 font-black
                 text-yellow-500
             ">
-                R$ {price}
+                R$ {price.toFixed(2)}
             </span>
         </div>
     );

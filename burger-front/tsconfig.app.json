@@ -1,6 +1,8 @@
 {
   "compilerOptions": {
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "ignoreDeprecations": "6.0",
+    "baseUrl": ".",
     "target": "es2023",
     "lib": [
       "ES2023",
@@ -11,21 +13,17 @@
       "vite/client"
     ],
     "skipLibCheck": true,
-    /* --- ADICIONE ESTAS DUAS LINHAS --- */
     "paths": {
       "@/*": [
         "src/*"
       ]
     },
-    /* ---------------------------------- */
-    /* Bundler mode */
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
     "moduleDetection": "force",
     "noEmit": true,
     "jsx": "react-jsx",
-    /* Linting */
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "erasableSyntaxOnly": true,
