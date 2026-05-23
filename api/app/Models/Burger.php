@@ -12,4 +12,7 @@ class Burger extends Model
         'price',
         'image',
     ];
+    protected $casts = [
+        'price' => 'float',
+    ];
 }

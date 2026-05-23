@@ -12,7 +12,7 @@ export default function BurgerPrice({
                 font-black
                 text-yellow-500
             ">
-                R$ {price.toFixed(2)}
+                R$ {price}
             </span>
         </div>
     );
